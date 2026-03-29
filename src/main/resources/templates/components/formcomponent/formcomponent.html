@@ -1,0 +1,18 @@
+<section th:fragment="dinamicform">
+    <form th:if="${form != null}" th:action="${form[0].action}" th:method="${form[0].method}" th:object="${form[0].clase}">
+        <th:block th:each="item : ${form}">
+            <label th:text="${item.placeholder}"></label>
+            <input th:if="${item.input}"
+                   th:type="${item.type}"
+                   th:name="${item.name}">
+
+            <select th:if="${item.select}" th:name="${item.name}">
+
+                <th:block th:each="itemValue:${item.options}">
+                    <option th:value="${itemValue}" th:text="${itemValue}"></option>
+                </th:block>
+            </select>
+        </th:block>
+        <button type="submit">Enviar</button>
+    </form>
+</section>
